@@ -1,0 +1,10 @@
+spec_version: v1
+kind: knowledge_base 
+name: knowledge_base_name
+description: |
+   A description of what information this knowledge base addresses
+documents:
+   - path: IBM_wikipedia.pdf
+     url: https://url/IBM
+   - path: history_of_ibm.pdf
+     url: https://url/History_of_IBM

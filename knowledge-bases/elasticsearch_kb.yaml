@@ -1,0 +1,18 @@
+spec_version: v1
+kind: knowledge_base 
+name: knowledge_base_name
+description: |
+   A description of what information this knowledge base addresses
+prioritize_built_in_index: false
+conversational_search_tool:
+   index_config:
+      - elastic_search:
+         url: https://my.elasticsearch-instance.com
+         index: my-index-name
+         port: "1234"
+         query_body: {"size":10,"query":{"bool":{"should":[{"text_expansion":{"ml.tokens":{"model_id":".elser_model_2_linux-x86_64","model_text":"$QUERY"}}}],"filter":"$FILTER"}}}
+         result_filter: [{"match":{"title":"A_keyword_in_title"}},{"match":{"text":"A_keyword_in_text"}},{"match":{"id":"A_specific_ID"}}]
+         field_mapping:
+            title: title-field
+            body: text-field
+            url: url-field

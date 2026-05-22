@@ -1,0 +1,25 @@
+spec_version: v1
+kind: knowledge_base
+name: os_kb_hybrid_server_default_pipeline_default_model
+description: are there monthly maintenance fees?
+vector_index:
+  embeddings_model_name: ibm/slate-125m-english-rtrvr-v2
+  chunk_size: 400
+  chunk_overlap: 50
+  extraction_strategy: standard
+conversational_search_tool:
+  language: en
+  index_config:
+  - open_search:
+      url: https://search-wo-opensearch-dev-byo-klgika4kflruyuzps5l2a3onbq.us-east-1.es.amazonaws.com
+      index: index-hybrid-server-default-pipeline-default-model
+      port: '443'
+      search_mode: hybrid
+      embedding_mode: server
+      vector_field: passage_embedding
+      text_field: passage_text
+      field_mapping:
+        title: title
+        body: passage_text
+prioritize_built_in_index: false
+representation: tool
